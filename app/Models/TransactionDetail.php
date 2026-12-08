@@ -10,7 +10,12 @@ class TransactionDetail extends Model
     /** @use HasFactory<\Database\Factories\TransactionDetailFactory> */
     use HasFactory;
 
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
     protected $fillable = [
+        'id',
         'transaction_id',
         'product_id',
         'quantity',

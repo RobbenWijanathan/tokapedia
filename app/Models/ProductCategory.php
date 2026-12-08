@@ -10,7 +10,12 @@ class ProductCategory extends Model
     /** @use HasFactory<\Database\Factories\ProductCategoryFactory> */
     use HasFactory;
 
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
     protected $fillable = [
+        'id',
         'name',
     ];
 }

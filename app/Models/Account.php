@@ -10,12 +10,18 @@ class Account extends Model
     /** @use HasFactory<\Database\Factories\AccountFactory> */
     use HasFactory;
 
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
     protected $fillable = [
+        'id',
         'username',
         'full_name',
         'email',
         'password',
         'address',
+        'role'
     ];
 
     protected $hidden = ['password'];
