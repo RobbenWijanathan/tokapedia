@@ -9,4 +9,24 @@ class Account extends Model
 {
     /** @use HasFactory<\Database\Factories\AccountFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'username',
+        'full_name',
+        'email',
+        'password',
+        'address',
+    ];
+
+    protected $hidden = ['password'];
+
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }
