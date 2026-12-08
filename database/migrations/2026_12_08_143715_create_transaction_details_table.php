@@ -12,8 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('transaction_details', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 5)->primary();
+            $table->char('transaction_id', 5);
+            $table->char('product_id', 5);
+            $table->integer('quantity');
+            $table->integer('price');
             $table->timestamps();
+
+            $table->foreign('transaction_id')->references('id')->on('transactions');
+            $table->foreign('product_id')->references('id')->on('products');
         });
     }
 

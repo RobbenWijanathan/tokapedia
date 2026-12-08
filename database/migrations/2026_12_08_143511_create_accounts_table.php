@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('accounts', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 5)->primary();
+            $table->string('username');
+            $table->string('full_name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->text('address');
+            $table->enum('role', ['Admin', 'Member'])->default('Member');
             $table->timestamps();
         });
     }

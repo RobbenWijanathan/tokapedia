@@ -12,8 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('carts', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 5)->primary();
+            $table->char('account_id', 5);
+            $table->char('product_id', 5);
+            $table->unsignedInteger('quantity')->default(1);
             $table->timestamps();
+
+            $table->foreign('account_id')->references('id')->on('accounts');
+            $table->foreign('product_id')->references('id')->on('products');
         });
     }
 

@@ -12,8 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 5)->primary();
+            $table->char('category_id', 5);
+            $table->string('name');
+            $table->text('description');
+            $table->integer('price');
+            $table->integer('stock');
+            $table->string('image');
             $table->timestamps();
+
+            $table->foreign('category_id')->references('id')->on('categories');
         });
     }
 
