@@ -14,27 +14,36 @@ class AccountController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'login' => 'required|string',
-            'password' => 'required|string',
+            'login' => 'required',
+            'password' => 'required'
         ]);
 
         $accounts = Account::where('email', $request->login)
             ->orWhere('username', $request->login)
-            ->get()
-            ->filter(function ($account) use ($request) {
-                return Hash::check(
-                    $request->password,
-                    $account->password
-                );
-            });
+            ->get();
 
-        if ($accounts->count() !== 1) {
+        $matchedAccount = null;
+
+        foreach ($accounts as $account) {
+            if (Hash::check($request->password, $account->password)) {
+
+                if ($matchedAccount != null) {
+                    return back()->withErrors([
+                        'login' => 'Please log in using your email.'
+                    ]);
+                }
+
+                $matchedAccount = $account;
+            }
+        }
+
+        if ($matchedAccount == null) {
             return back()->withErrors([
-                'login' => 'Invalid or ambiguous credentials. Try using your email.',
+                'login' => 'Invalid credentials.'
             ]);
         }
 
-        Auth::login($accounts->first());
+        Auth::login($matchedAccount);
 
         $request->session()->regenerate();
 
@@ -48,22 +57,17 @@ class AccountController extends Controller
 
     public function register(Request $request)
     {
-        $validated = $request->validate([
-            'username' => 'required|string',
-            'full_name' => 'required|string',
+        $request->validate([
+            'username' => 'required',
+            'full_name' => 'required',
             'email' => 'required|email|unique:accounts,email',
-            'password' => 'required|string|min:8',
-            'address' => 'required|string',
+            'password' => 'required|min:8',
+            'address' => 'required'
         ]);
-
-        $validated['id'] = $this->generateId(Account::class, 'AC');
-        $validated['password'] = Hash::make($validated['password']);
-        $validated['role'] = 'Member';
 
         Account::create($validated);
 
-        return redirect()->route('home')
-            ->with('success', 'Registration successful.');
+        return redirect()->route('home');
     }
 
     public function logout(Request $request)
@@ -74,5 +78,33 @@ class AccountController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    public function showProfile()
+    {
+        $account = Auth::user();
+
+        return view('profile', compact('account'));
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $account = Auth::user();
+
+        $request->validate([
+            'username' => 'required',
+            'full_name' => 'required',
+            'email' => 'required|email|unique:accounts,email,' . $account->id,
+            'address' => 'required'
+        ]);
+
+        $account->username = $request->username;
+        $account->full_name = $request->full_name;
+        $account->email = $request->email;
+        $account->address = $request->address;
+
+        $account->save();
+
+        return back()->with('success', 'Profile updated successfully.');
     }
 }

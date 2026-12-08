@@ -8,16 +8,23 @@ abstract class Controller
     {
         $lastId = $model::max('id');
 
-        $number = $lastId
-            ? (int) substr($lastId, 2) + 1
-            : 1;
+        if ($lastId == null) {
+            $number = 1;
+        } else {
+            $number = (int) substr($lastId, 2);
+            $number = $number + 1;
+        }
 
         if ($number > 999) {
             throw ValidationException::withMessages([
-                'id' => 'ID limit reached.',
+                'id' => 'ID limit reached.'
             ]);
         }
 
-        return $prefix . str_pad($number, 3, '0', STR_PAD_LEFT);
+        $number = str_pad($number, 3, '0', STR_PAD_LEFT);
+
+        $id = $prefix . $number;
+
+        return $id;
     }
 }

@@ -15,8 +15,7 @@ class TransactionController extends Controller
             ->get();
 
         if ($carts->isEmpty()) {
-            return redirect()->route('cart')
-                ->withErrors(['cart' => 'Your cart is empty.']);
+            return redirect()->route('cart')->withErrors(['cart' => 'Your cart is empty.']);
         }
 
         $total = $carts->sum(function ($cart) {
