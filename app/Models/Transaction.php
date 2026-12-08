@@ -18,6 +18,7 @@ class Transaction extends Model
         'id',
         'account_id',
         'transaction_date',
+        'shipping_address',
     ];
 
     public function details()

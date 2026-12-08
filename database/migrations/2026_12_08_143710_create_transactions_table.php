@@ -15,6 +15,7 @@ return new class extends Migration
             $table->char('id', 5)->primary();
             $table->char('account_id', 5);
             $table->date('transaction_date');
+            $table->text('shipping_address');
             $table->timestamps();
 
             $table->foreign('account_id')->references('id')->on('accounts');
