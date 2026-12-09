@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 60" role="img" aria-labelledby="title">
+    <title id="title">TokAPedia</title>
+    <path d="M8 20h36l3 31H5z" fill="#157347"/>
+    <path d="M16 21v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#157347" stroke-width="4" stroke-linecap="round"/>
+    <path d="m17 34 6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="59" y="42" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#157347">TokAPedia</text>
+</svg>

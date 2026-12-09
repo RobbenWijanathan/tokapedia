@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\AccountFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Account extends Model
+class Account extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\AccountFactory> */
+    /** @use HasFactory<AccountFactory> */
     use HasFactory;
 
     public $incrementing = false;
@@ -21,10 +22,15 @@ class Account extends Model
         'email',
         'password',
         'address',
-        'role'
+        'role',
     ];
 
     protected $hidden = ['password'];
+
+    protected function casts(): array
+    {
+        return ['password' => 'hashed'];
+    }
 
     public function carts()
     {

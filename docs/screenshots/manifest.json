@@ -1,0 +1,178 @@
+[
+  {
+    "file": "01-login.png",
+    "title": "Login",
+    "reference": "Figure 1",
+    "pdf_page": "3",
+    "usage": "Enter an email address or username and the matching password. Successful login opens Home.",
+    "url": "/login"
+  },
+  {
+    "file": "02-login-error.png",
+    "title": "Login with incorrect credentials",
+    "reference": "Figure 2",
+    "pdf_page": "4",
+    "usage": "Invalid credentials show an error and keep the password field empty.",
+    "url": "/login"
+  },
+  {
+    "file": "03-register.png",
+    "title": "Register",
+    "reference": "Figure 3",
+    "pdf_page": "5",
+    "usage": "Complete username, full name, unique email, password of at least eight characters and address.",
+    "url": "/register"
+  },
+  {
+    "file": "04-register-error.png",
+    "title": "Register with validation error",
+    "reference": "Figure 4",
+    "pdf_page": "5",
+    "usage": "The server rejects a short password and retains the other submitted fields.",
+    "url": "/register"
+  },
+  {
+    "file": "05-home-guest.png",
+    "title": "Home as Guest",
+    "reference": "Figure 5",
+    "pdf_page": "7",
+    "usage": "Browse product image, name, category, price and stock. Detail opens a product. The last search appears above the search bar.",
+    "url": "/"
+  },
+  {
+    "file": "06-home-member.png",
+    "title": "Home as Member",
+    "reference": "Figure 6",
+    "pdf_page": "7",
+    "usage": "Member navigation adds Cart and History, with the username and Logout on the right. Add to Cart appears below Detail.",
+    "url": "/"
+  },
+  {
+    "file": "07-home-admin.png",
+    "title": "Home as Admin",
+    "reference": "Figure 7",
+    "pdf_page": "8",
+    "usage": "Admin navigation includes Manage Product and Manage Category. Purchase controls are for Members.",
+    "url": "/"
+  },
+  {
+    "file": "08-search-results.png",
+    "title": "Search Product",
+    "reference": "Figure 8",
+    "pdf_page": "8",
+    "usage": "Search by product name. Matching cards show image, name, category, price, stock and Detail.",
+    "url": "/search"
+  },
+  {
+    "file": "09-search-no-results.png",
+    "title": "Search Product without matches",
+    "reference": "Figure 9 (first occurrence)",
+    "pdf_page": "9",
+    "usage": "The submitted keyword stays visible and the page reports that no products were found.",
+    "url": "/search"
+  },
+  {
+    "file": "10-detail-member.png",
+    "title": "Product Detail as Member",
+    "reference": "Figure 9 (second occurrence)",
+    "pdf_page": "9-10",
+    "usage": "Read the description and stock, then enter a quantity beside Add to Cart. An omitted quantity defaults to one.",
+    "url": "/products/PR001"
+  },
+  {
+    "file": "11-detail-guest.png",
+    "title": "Product Detail as Guest",
+    "reference": "Figure 10",
+    "pdf_page": "10",
+    "usage": "Guests see Login to Buy in place of the purchase form.",
+    "url": "/products/PR001"
+  },
+  {
+    "file": "12-detail-quantity-error.png",
+    "title": "Product Detail with quantity error",
+    "reference": "Figure 11",
+    "pdf_page": "10",
+    "usage": "The server rejects quantities above available stock without changing the cart.",
+    "url": "/products/PR001"
+  },
+  {
+    "file": "13-cart.png",
+    "title": "Cart",
+    "reference": "Figure 12",
+    "pdf_page": "11",
+    "usage": "Edit a quantity and choose Update, use Delete to remove a row, or choose Checkout. Subtotals and total are calculated on the server.",
+    "url": "/cart"
+  },
+  {
+    "file": "14-cart-empty.png",
+    "title": "Empty Cart",
+    "reference": "Figure 13",
+    "pdf_page": "11",
+    "usage": "The page displays Cart is empty when the member has no cart rows.",
+    "url": "/cart"
+  },
+  {
+    "file": "15-checkout.png",
+    "title": "Checkout",
+    "reference": "Figure 14",
+    "pdf_page": "12",
+    "usage": "Review product, price, quantity, subtotal and total. Keep or change the prefilled shipping address, then select Process Checkout.",
+    "url": "/checkout"
+  },
+  {
+    "file": "16-receipt.png",
+    "title": "Transaction Receipt",
+    "reference": "Figure 15",
+    "pdf_page": "12",
+    "usage": "The receipt shows transaction ID, date, total and purchased product names, prices, quantities and subtotals. View History and Back to Home provide navigation.",
+    "url": "/transactions/TR003"
+  },
+  {
+    "file": "17-history.png",
+    "title": "Transaction History",
+    "reference": "Figure 16",
+    "pdf_page": "13",
+    "usage": "Only purchases by the current member appear. Detail reopens the chosen receipt. This capture includes the purchase just completed through Checkout.",
+    "url": "/history"
+  },
+  {
+    "file": "18-manage-product.png",
+    "title": "Manage Product",
+    "reference": "Figure 17",
+    "pdf_page": "13",
+    "usage": "Admins see product ID, name, category, price, stock and Update. Create Product opens the creation form.",
+    "url": "/manage/products"
+  },
+  {
+    "file": "19-create-product.png",
+    "title": "Create Product",
+    "reference": "Figure 18",
+    "pdf_page": "14",
+    "usage": "Complete name, description, price, stock, category and image, then choose Save Product.",
+    "url": "/manage/products/create"
+  },
+  {
+    "file": "20-update-product.png",
+    "title": "Update Product",
+    "reference": "Figure 19",
+    "pdf_page": "14",
+    "usage": "The form contains existing values. Leave the image field empty to retain the current image, or upload a replacement.",
+    "url": "/manage/products/PR002/edit"
+  },
+  {
+    "file": "21-manage-category.png",
+    "title": "Manage Category",
+    "reference": "Figure 20",
+    "pdf_page": "15",
+    "usage": "Create a category on the left. On the right, edit a category name and select the Save button for that row.",
+    "url": "/manage/categories"
+  },
+  {
+    "file": "22-profile.png",
+    "title": "Profile",
+    "reference": "Figure 21",
+    "pdf_page": "15-16",
+    "usage": "Edit username, full name, unique email and address, then choose Update Profile. Role is read-only.",
+    "url": "/profile"
+  }
+]

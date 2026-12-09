@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductFactory> */
+    /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
     public $incrementing = false;
@@ -26,6 +27,13 @@ class Product extends Model
 
     public function category()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(ProductCategory::class, 'category_id');
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        return str_starts_with($this->image, 'assets/')
+            ? asset($this->image)
+            : asset('storage/'.$this->image);
     }
 }

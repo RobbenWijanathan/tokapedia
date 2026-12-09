@@ -2,16 +2,17 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\ProductCategory;
 use Illuminate\Database\Seeder;
 
 class ProductCategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $names = ['Electronics', 'Clothing', 'Accessories', 'Home & Living', 'Books & Stationery'];
+
+        foreach ($names as $index => $name) {
+            ProductCategory::firstOrCreate(['id' => 'CA00'.($index + 1)], ['name' => $name]);
+        }
     }
 }

@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductCategoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductCategory extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductCategoryFactory> */
+    /** @use HasFactory<ProductCategoryFactory> */
     use HasFactory;
+
+    protected $table = 'categories';
 
     public $incrementing = false;
 
@@ -18,4 +21,9 @@ class ProductCategory extends Model
         'id',
         'name',
     ];
+
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
 }

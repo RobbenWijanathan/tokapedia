@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('image');
             $table->timestamps();
 
-            $table->foreign('category_id')->references('id')->on('categories');
+            // The category foreign key is added after the categories table exists.
         });
     }
 

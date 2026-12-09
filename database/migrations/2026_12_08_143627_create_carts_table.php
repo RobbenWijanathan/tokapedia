@@ -17,6 +17,7 @@ return new class extends Migration
             $table->char('product_id', 5);
             $table->unsignedInteger('quantity')->default(1);
             $table->timestamps();
+            $table->unique(['account_id', 'product_id']);
 
             $table->foreign('account_id')->references('id')->on('accounts');
             $table->foreign('product_id')->references('id')->on('products');

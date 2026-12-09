@@ -2,10 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\ProductCategory;
+use App\Support\StoreId;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProductCategory>
+ * @extends Factory<ProductCategory>
  */
 class ProductCategoryFactory extends Factory
 {
@@ -17,7 +19,8 @@ class ProductCategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'id' => StoreId::next(ProductCategory::class, 'CA'),
+            'name' => fake()->words(2, true),
         ];
     }
 }
