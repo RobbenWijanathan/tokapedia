@@ -1,6 +1,6 @@
 # Screenshot coverage
 
-The PDF contains 22 screen examples; Figure 9 occurs twice. The primary captures below follow document order exactly. Screenshots are unedited browser captures of the implemented site.
+These 22 screenshots follow the PDF order, including its repeated Figure 9. All were captured from the implemented website.
 
 | Order | PDF caption | PDF page | Screen |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ The PDF contains 22 screen examples; Figure 9 occurs twice. The primary captures
 
 ## Additional required states
 
-These states are specified in the PDF prose and are kept separate from its 22 pictured examples.
+The PDF also requires these empty and validation states.
 
 | Capture | PDF rule | Screenshot |
 | --- | --- | --- |

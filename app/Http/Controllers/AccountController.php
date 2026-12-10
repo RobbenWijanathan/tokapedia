@@ -54,13 +54,11 @@ class AccountController extends Controller
             'address' => 'required|string|max:2000',
         ]);
 
-        $account = DB::transaction(function () use ($validated) {
-            return Account::create([
-                ...$validated,
-                'id' => StoreId::next(Account::class, 'AC'),
-                'role' => 'Member',
-            ]);
-        }, 3);
+        $account = DB::transaction(fn () => Account::create([
+            ...$validated,
+            'id' => StoreId::next(Account::class, 'AC'),
+            'role' => 'Member',
+        ]), 3);
 
         Auth::login($account);
         $request->session()->regenerate();

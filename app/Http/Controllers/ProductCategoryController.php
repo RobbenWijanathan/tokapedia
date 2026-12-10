@@ -19,9 +19,10 @@ class ProductCategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate(['name' => 'required|string|max:255']);
-        DB::transaction(function () use ($validated) {
-            ProductCategory::create([...$validated, 'id' => StoreId::next(ProductCategory::class, 'CA')]);
-        }, 3);
+        DB::transaction(fn () => ProductCategory::create([
+            ...$validated,
+            'id' => StoreId::next(ProductCategory::class, 'CA'),
+        ]), 3);
 
         return redirect()->route('categories.index')->with('success', 'Category created successfully.');
     }

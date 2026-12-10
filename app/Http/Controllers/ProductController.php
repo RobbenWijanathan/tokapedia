@@ -60,15 +60,15 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $validated = $this->validateProduct($request);
-        $image = $request->file('image')->store('products', 'public');
-        $validated['image'] = $image;
+        $validated['image'] = $request->file('image')->store('products', 'public');
 
         try {
-            DB::transaction(function () use ($validated) {
-                Product::create([...$validated, 'id' => StoreId::next(Product::class, 'PR')]);
-            }, 3);
+            DB::transaction(fn () => Product::create([
+                ...$validated,
+                'id' => StoreId::next(Product::class, 'PR'),
+            ]), 3);
         } catch (Throwable $exception) {
-            Storage::disk('public')->delete($image);
+            Storage::disk('public')->delete($validated['image']);
             throw $exception;
         }
 

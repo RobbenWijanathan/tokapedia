@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
@@ -21,13 +18,10 @@ return new class extends Migration
             $table->string('image');
             $table->timestamps();
 
-            // The category foreign key is added after the categories table exists.
+            // Add the category key after creating categories.
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('products');

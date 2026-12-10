@@ -70,7 +70,7 @@ class TransactionController extends Controller
                 ]);
             }
 
-            // Stock was reserved when these items were added to the cart.
+            // Cart operations already reserved this stock.
             $request->user()->carts()->whereIn('id', $carts->pluck('id'))->delete();
 
             return $transaction;

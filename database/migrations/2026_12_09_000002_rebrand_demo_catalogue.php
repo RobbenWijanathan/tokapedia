@@ -88,6 +88,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Keep content changes when rolling back so later edits are not overwritten.
+        // Keep catalogue edits on rollback.
     }
 };

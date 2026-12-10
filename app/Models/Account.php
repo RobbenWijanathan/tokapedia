@@ -2,15 +2,10 @@
 
 namespace App\Models;
 
-use Database\Factories\AccountFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Account extends Authenticatable
 {
-    /** @use HasFactory<AccountFactory> */
-    use HasFactory;
-
     public $incrementing = false;
 
     protected $keyType = 'string';

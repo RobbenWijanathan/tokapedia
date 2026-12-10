@@ -1,6 +1,6 @@
 # Assignment checklist
 
-Checked against O272-COMP6051-AP01-00.pdf. Laravel 11 follows the software table on page 2; the case description on page 3 gives a conflicting version.
+Coverage for O272-COMP6051-AP01-00.pdf. Laravel 11 follows page 2; page 3 lists a conflicting version.
 
 ## Pages and behavior
 
@@ -21,13 +21,13 @@ Checked against O272-COMP6051-AP01-00.pdf. Laravel 11 follows the software table
 | Manage Category | 15 | Admin-only creation form on the left, editable category table on the right, required names and feedback. Capture 21; appendix A7. |
 | Profile | 15-16 | Editable account fields, unique email, read-only role and validation feedback. Capture 22; appendix A8. |
 
-Role middleware protects direct requests as well as navigation. Cart and transaction access is limited to the current member. Logout uses a CSRF-protected POST request and redirects to Login.
+Role checks protect direct requests. Members can access only their own carts and purchases. Logout uses a CSRF-protected POST and returns to Login.
 
 ## Data and assets
 
-The six store models cover accounts, categories, products, carts, transactions and transaction details. Migrations and seeders create a working demo; `database/tokapedia.sql` provides a MySQL import alternative. Cart changes reserve/release stock consistently, and checkout saves purchase-time names and prices without deducting stock twice.
+Six models cover accounts, categories, products, carts, transactions and transaction details. Use migrations/seeders or import `database/tokapedia.sql` for MySQL. Cart changes reserve or return stock; checkout keeps purchase-time names and prices without deducting stock twice.
 
-All runtime assets are local. The documentation lists the five product-photo sources, original TokAPedia artwork and Bootstrap license. No record-store imagery or branding is used by the website.
+All assets are local. The guide links the five product photos and Bootstrap license, and identifies the original TokAPedia artwork.
 
 ## Deliverables
 
@@ -36,8 +36,6 @@ All runtime assets are local. The documentation lists the five product-photo sou
 - Root PDF guide and the assignment's required Word `.doc` documentation, including all pages, usage and asset links.
 - 22 primary screenshots in assignment order, plus eight additional empty/validation states. Figure 9 occurs twice in the assignment, producing 22 examples despite the last caption being Figure 21.
 
-Temporary inspection files, duplicate exports, unused frontend tooling and unused assets have been removed. Framework dependencies and meaningful application tests remain.
-
 ## Student checks
 
-The deadline, originality, permitted assistance, group conduct and use of methods taught in class require student confirmation. These are separate from the functional checks above. Nothing has been submitted or published.
+Before submitting, confirm the deadline and course rules on originality, assistance, group conduct and methods taught in class.
