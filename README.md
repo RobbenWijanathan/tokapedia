@@ -70,9 +70,6 @@ Tests use an isolated in-memory SQLite database. They cover login, permissions, 
 
 ## Documentation
 
-- [PDF guide](TokAPedia-Project-Documentation.pdf)
-- [Required Word guide](docs/TokAPedia-Project-Documentation.doc)
-- [Screenshots](docs/SCREENSHOTS.md): 22 in assignment order, plus eight extra states
-- [Assignment checklist](docs/REQUIREMENTS.md)
+[Project documentation](TokAPedia-Project-Documentation.doc) covers setup, all 14 pages, usage, asset sources and 30 embedded screenshots: 22 in assignment order and eight additional states.
 
-The guide covers all 14 pages, usage and asset sources. Laravel 11 follows the assignment's software table on page 2; page 3 lists a conflicting version. See the checklist for course rules to confirm before submission.
+Laravel 11 follows the assignment's software table on page 2; page 3 lists a conflicting version. Before submitting, confirm the deadline and course rules on originality, assistance, group conduct and methods taught in class.
