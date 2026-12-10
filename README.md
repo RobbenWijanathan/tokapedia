@@ -70,6 +70,6 @@ Tests use an isolated in-memory SQLite database. They cover login, permissions, 
 
 ## Documentation
 
-[Project documentation](TokAPedia-Project-Documentation.doc) covers setup, all 14 pages, usage, asset sources and 30 embedded screenshots: 22 in assignment order and eight additional states.
+[Project documentation](TokAPedia-Project-Documentation.doc) explains how to use all 14 pages, with 22 screenshots in assignment order and links to the asset sources.
 
 Laravel 11 follows the assignment's software table on page 2; page 3 lists a conflicting version. Before submitting, confirm the deadline and course rules on originality, assistance, group conduct and methods taught in class.
